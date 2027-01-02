@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Courtside Edge</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/mark.svg" alt="" class="mark">
+      <div>
+        <div class="name">Courtside Edge</div>
+        <div class="sub" id="updated">Loading…</div>
+      </div>
+    </div>
+    <button class="icon-btn" id="reload" aria-label="Reload data">
+      <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" /></svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- BOARD -->
+    <section id="view-board" class="view active">
+      <div class="league-row">
+        <div class="league active"><span class="ball"></span>NBA</div>
+        <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search" placeholder="Search players" autocomplete="off"></div>
+      </div>
+      <div class="chips" id="stat-chips"></div>
+      <div class="chips games" id="game-chips"></div>
+      <div class="moves" id="moves" hidden></div>
+      <div class="moves" id="alt-note" hidden></div>
+      <div class="grid" id="board"></div>
+      <div class="empty" id="board-empty" hidden></div>
+    </section>
+
+    <!-- LINEUPS -->
+    <section id="view-lineups" class="view">
+      <h2 class="h">Suggested Power Plays</h2>
+      <p class="muted small">Built from today's A and B picks, one per game. Picks from different games are independent; same-game picks in your own lineup use their measured correlation.</p>
+      <div id="combos" class="stack"></div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="view-results" class="view">
+      <h2 class="h">Results</h2>
+      <div id="results" class="stack"></div>
+    </section>
+
+    <!-- MORE -->
+    <section id="view-more" class="view">
+      <h2 class="h">More</h2>
+      <div id="more" class="stack"></div>
+    </section>
+  </main>
+
+  <!-- lineup bar + sheet -->
+  <button class="slipbar" id="slipbar" hidden>
+    <span class="count" id="slip-count">0</span>
+    <span class="slip-text" id="slip-text"></span>
+    <span class="slip-cta">View lineup</span>
+  </button>
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="sheet" id="sheet" aria-hidden="true">
+    <div class="grabber"></div>
+    <div class="sheet-head"><h3>Your lineup</h3><button class="link" id="slip-clear">Clear</button></div>
+    <div id="slip-legs" class="legs"></div>
+    <div id="slip-summary" class="summary"></div>
+    <button class="primary" id="slip-copy">Copy lineup</button>
+    <p class="muted tiny">Enter it yourself in your pick'em app. Courtside Edge never places entries.</p>
+  </aside>
+
+  <div class="detail-scrim" id="detail-scrim" hidden></div>
+  <aside class="sheet" id="detail" aria-hidden="true"></aside>
+
+  <nav class="tabbar">
+    <button data-view="board" class="active"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Board</button>
+    <button data-view="lineups"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Lineups</button>
+    <button data-view="results"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Results</button>
+    <button data-view="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>More</button>
+  </nav>
+  <div class="toast" id="toast" hidden></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
